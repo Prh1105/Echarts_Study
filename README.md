@@ -2,7 +2,7 @@
 
 ---
 
-## 2026-06-15：基础项目布局搭建
+## 2026-06-15上午：基础项目布局搭建
 
 ### 技术栈
 
@@ -92,3 +92,19 @@ Header 折叠按钮 onClick
 - **`<NavLink>`**（react-router-dom）：与 `<a>` 标签类似，但能通过 `isActive` 自动匹配当前 URL 并添加激活样式
 - **CSS Modules**：`.module.css` 后缀使得类名自动哈希化，组件间样式天然隔离，不会冲突
 - **`useState` 状态提升**：`collapsed` 状态定义在 `layout/index.tsx`（共同父组件），通过 props 分别下传给 Header（按钮）和 Asider（宽度响应）
+
+## 2026-06-15下午：具体应用
+首先想要使用Echarts的基本图表，必须先进行依赖的安装
+```bash
+npm install echarts
+```
+若是想要使用React语法使用Echarts，需要先安装`echarts-for-react`依赖，因为`echarts-for-react`依赖于`tslib`，所以需要同时安装`tslib`依赖。
+```bash
+npm install echarts-for-react
+npm install tslib
+```
+具体的使用案例可以查看`src/pages/Dashboard/index.tsx`文件。
+之后对于具体的图片数据配置项，按照我的理解我认为主要的属性有以下几个：
+1.首先对于大小的设置，通过直接的css样式进行设置，同时可以使用resize({width:?,height:?})进行设置。
+2.对于主题的设置，则在初始化时直接设置，对于颜色的设置，则是在options中使用color进行设置，可以直接在option中设置颜色，也可以在series中针对特定的series设置颜色；高亮属性则是使用emphasis进行设置。
+3.针对图表数据的设置，有两种方案：第一种是直接在xAxis、yAxis中设置类目内容，在series中设置具体数据；第二种则是使用dataset进行数据绑定，dimensions中给出类目轴，在source中给出具体数据，同时通过类似于键值对的方式来进行数据与类目轴的绑定，也可以使用encode对类目轴进行绑定；在每个series中seriesLayoutBy属性可以指定Echart表是按照row或者column创建
